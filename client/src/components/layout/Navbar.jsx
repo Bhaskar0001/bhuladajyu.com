@@ -77,30 +77,26 @@ export default function Navbar() {
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
-          transparent
-            ? 'border-b border-cream/10 bg-gradient-to-b from-forest-deep/70 to-transparent py-5'
-            : 'border-b border-forest/10 bg-cream/95 py-3.5 shadow-sm backdrop-blur-md'
+        className={`fixed inset-x-0 top-0 z-50 border-b bg-[#FEF8ED]/98 backdrop-blur-md transition-all duration-300 ${
+          scrolled
+            ? 'border-gold/35 py-1.5 shadow-md'
+            : 'border-gold/25 py-2 shadow-sm'
         }`}
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3.5 sm:px-8">
-          <BrandLogo light={transparent} showSub={!scrolled || transparent} />
+          <BrandLogo />
 
-          {/* Desktop Navigation — clean, airy with animated gold underline */}
-          <nav aria-label="Main navigation" className="hidden items-center gap-6 rounded-full px-5 py-2 lg:flex">
+          {/* Desktop Navigation — clean, airy with animated buransh underline */}
+          <nav aria-label="Main navigation" className="hidden items-center gap-6 px-4 py-1 lg:flex">
             {primaryLinks.map((item) => (
               <NavLink
                 key={item.to}
                 to={item.to}
                 className={({ isActive }) =>
                   `relative pb-1 text-[11px] font-bold uppercase tracking-[0.14em] transition-colors ${
-                    transparent
-                      ? isActive
-                        ? 'text-gold-light after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:rounded-full after:bg-gold-light'
-                        : 'text-cream/90 hover:text-gold-light'
-                      : isActive
-                        ? 'text-geru after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:rounded-full after:bg-geru'
-                        : 'text-forest hover:text-geru'
+                    isActive
+                      ? 'text-geru after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:rounded-full after:bg-geru'
+                      : 'text-forest hover:text-geru'
                   }`
                 }
               >
@@ -115,11 +111,7 @@ export default function Navbar() {
               onClick={toggleLang}
               data-no-translate="true"
               aria-label="Toggle English or Hindi language"
-              className={`inline-flex shrink-0 items-center gap-1 rounded-full border px-2 py-1.5 text-[10px] font-bold uppercase tracking-[0.08em] transition-colors sm:gap-1.5 sm:px-3 sm:tracking-[0.14em] ${
-                transparent
-                  ? 'border-cream/35 bg-forest-deep/25 text-cream backdrop-blur-sm hover:bg-cream/15'
-                  : 'border-forest/20 bg-cream-soft text-forest hover:bg-forest/5'
-              }`}
+              className="inline-flex shrink-0 items-center gap-1 rounded-full border border-forest/20 bg-white/75 px-2.5 py-1.5 text-[10px] font-bold uppercase tracking-[0.08em] text-forest transition-colors hover:bg-forest hover:text-cream sm:gap-1.5 sm:px-3 sm:tracking-[0.14em]"
             >
               <Globe className="h-3.5 w-3.5" />
               {lang === 'en' ? 'हिंदी' : 'EN'}
@@ -128,11 +120,7 @@ export default function Navbar() {
             <button
               type="button"
               onClick={() => openEnquiry({})}
-              className={`hidden items-center gap-1.5 rounded-full px-5 py-2.5 text-[10px] font-bold uppercase tracking-[0.14em] shadow-sm transition-all hover:-translate-y-0.5 sm:inline-flex ${
-                transparent
-                  ? 'bg-gold text-forest-deep hover:bg-gold-light'
-                  : 'bg-geru text-cream hover:bg-geru-deep'
-              }`}
+              className="hidden items-center gap-1.5 rounded-full bg-gold px-5 py-2.5 text-[10px] font-bold uppercase tracking-[0.14em] text-forest-deep shadow-sm transition-all hover:-translate-y-0.5 hover:bg-gold-light sm:inline-flex"
             >
               {t.nav.contact}
               <ArrowUpRight className="h-3.5 w-3.5" />
@@ -143,11 +131,7 @@ export default function Navbar() {
               onClick={() => setMenuOpen(true)}
               aria-label="Open navigation menu"
               aria-expanded={menuOpen}
-              className={`flex h-10 w-10 items-center justify-center rounded-full border transition-colors ${
-                transparent
-                  ? 'border-cream/35 bg-forest-deep/25 text-cream backdrop-blur-sm hover:bg-cream/15'
-                  : 'border-forest/20 bg-cream-soft text-forest hover:bg-forest hover:text-cream'
-              }`}
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-forest/20 bg-white/75 text-forest transition-colors hover:bg-forest hover:text-cream"
             >
               <Menu className="h-5 w-5" />
             </button>
