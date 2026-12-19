@@ -2,12 +2,14 @@ import express from 'express';
 import Destination from '../models/Destination.js';
 import Tour from '../models/Tour.js';
 import Stay from '../models/Stay.js';
+import Article from '../models/Article.js';
 import Enquiry from '../models/Enquiry.js';
 import Review from '../models/Review.js';
 import SiteConfig from '../models/SiteConfig.js';
 import { requireAuth, requireRole } from '../middleware/auth.js';
 import { sanitizeObject } from '../utils/sanitize.js';
 import { getEmailProviderStatus, getMediaStorageStatus } from '../utils/notify.js';
+import { DEFAULT_PUBLIC_CONFIG } from './config.js';
 
 const router = express.Router();
 
@@ -17,11 +19,12 @@ router.use(requireAuth, requireRole('admin', 'editor'));
 // Overview dashboard stats + integration readiness
 router.get('/overview', async (_req, res, next) => {
   try {
-    const [destinations, tours, stays, enquiries, newEnquiries, pendingReviews, approvedReviews] =
+    const [destinations, tours, stays, articles, enquiries, newEnquiries, pendingReviews, approvedReviews] =
       await Promise.all([
         Destination.countDocuments(),
         Tour.countDocuments(),
         Stay.countDocuments(),
+        Article.countDocuments(),
         Enquiry.countDocuments(),
         Enquiry.countDocuments({ status: 'new' }),
         Review.countDocuments({ status: 'pending' }),
@@ -32,6 +35,7 @@ router.get('/overview', async (_req, res, next) => {
         destinations,
         tours,
         stays,
+        articles,
         enquiries,
         newEnquiries,
         pendingReviews,
@@ -54,20 +58,8 @@ router.get('/config', async (_req, res, next) => {
     if (!cfg) {
       cfg = {
         key: 'global',
-        brandName: 'HIDDEN KUMAON',
-        whatsappNumber: '917906681573',
-        businessEmail: '',
+        ...DEFAULT_PUBLIC_CONFIG,
         notificationEmail: '',
-        socialLinks: { instagram: '', facebook: '', youtube: '' },
-        compliance: {
-          tourismRegistration: '',
-          homestayRegistration: '',
-          insuranceInfo: '',
-          safetyCertification: '',
-        },
-        pricingStatement:
-          'Every journey is different. Contact us to discuss your travel dates, group size, accommodation and preferred experiences. We will customise the experience and discuss pricing with you.',
-        heroVideoPath: '/videos/hero/kumaon-hero.mp4',
       };
     }
     res.json({
@@ -260,5 +252,6 @@ function attachCrud(basePath, Model) {
 attachCrud('/destinations', Destination);
 attachCrud('/tours', Tour);
 attachCrud('/stays', Stay);
+attachCrud('/articles', Article);
 
 export default router;

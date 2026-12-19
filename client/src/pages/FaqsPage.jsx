@@ -58,6 +58,18 @@ const FAQ_GROUPS = [
 export default function FaqsPage() {
   const { config } = useSiteConfig();
 
+  const cmsFaqs = Array.isArray(config.faqs) && config.faqs.length > 0 ? config.faqs : null;
+  const groups = cmsFaqs
+    ? Object.values(
+        cmsFaqs.reduce((acc, item) => {
+          const g = item.group || 'General';
+          if (!acc[g]) acc[g] = { heading: g, items: [] };
+          acc[g].items.push({ q: item.q, a: item.a });
+          return acc;
+        }, {})
+      )
+    : FAQ_GROUPS;
+
   return (
     <>
       <SeoHead
@@ -81,7 +93,7 @@ export default function FaqsPage() {
       <div className="aipan-zigzag" aria-hidden="true" />
       <section className="pahadi-bg py-16 sm:py-24">
         <div className="mx-auto max-w-4xl space-y-12 px-5 sm:px-8">
-          {FAQ_GROUPS.map((group) => (
+          {groups.map((group) => (
             <div key={group.heading}>
               <h2 className="font-serif text-3xl text-forest">{group.heading}</h2>
               <div className="mt-4 divide-y divide-forest/15 border-t border-forest/15">

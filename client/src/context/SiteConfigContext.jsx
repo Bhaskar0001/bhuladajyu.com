@@ -1,11 +1,32 @@
-import { createContext, useContext, useEffect, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { DEFAULT_SITE_CONFIG } from '../config/siteConfig.js';
 import { fetchSiteConfig } from '../api/client.js';
 
 const SiteConfigContext = createContext({
   config: DEFAULT_SITE_CONFIG,
   integrations: { email: { configured: false }, mediaStorage: { configured: false } },
+  refreshConfig: () => Promise.resolve(),
 });
+
+function mergeConfig(incoming) {
+  if (!incoming) return DEFAULT_SITE_CONFIG;
+  return {
+    ...DEFAULT_SITE_CONFIG,
+    ...incoming,
+    socialLinks: { ...DEFAULT_SITE_CONFIG.socialLinks, ...(incoming.socialLinks || {}) },
+    compliance: { ...DEFAULT_SITE_CONFIG.compliance, ...(incoming.compliance || {}) },
+    hero: {
+      ...DEFAULT_SITE_CONFIG.hero,
+      ...(incoming.hero || {}),
+      slides: Array.isArray(incoming.hero?.slides) ? incoming.hero.slides : [],
+    },
+    about: { ...DEFAULT_SITE_CONFIG.about, ...(incoming.about || {}) },
+    sections: { ...DEFAULT_SITE_CONFIG.sections, ...(incoming.sections || {}) },
+    charDhamCards: Array.isArray(incoming.charDhamCards) ? incoming.charDhamCards : [],
+    homeVideos: Array.isArray(incoming.homeVideos) ? incoming.homeVideos : [],
+    faqs: Array.isArray(incoming.faqs) ? incoming.faqs : [],
+  };
+}
 
 export function SiteConfigProvider({ children }) {
   const [config, setConfig] = useState(DEFAULT_SITE_CONFIG);
@@ -14,24 +35,22 @@ export function SiteConfigProvider({ children }) {
     mediaStorage: { configured: false },
   });
 
-  useEffect(() => {
-    fetchSiteConfig().then((res) => {
-      if (res?.data) {
-        setConfig((prev) => ({
-          ...prev,
-          ...res.data,
-          socialLinks: { ...prev.socialLinks, ...(res.data.socialLinks || {}) },
-          compliance: { ...prev.compliance, ...(res.data.compliance || {}) },
-        }));
-      }
-      if (res?.integrations) {
-        setIntegrations(res.integrations);
-      }
-    });
+  const refreshConfig = useCallback(async () => {
+    const res = await fetchSiteConfig();
+    if (res?.data) {
+      setConfig(mergeConfig(res.data));
+    }
+    if (res?.integrations) {
+      setIntegrations(res.integrations);
+    }
   }, []);
 
+  useEffect(() => {
+    refreshConfig();
+  }, [refreshConfig]);
+
   return (
-    <SiteConfigContext.Provider value={{ config, integrations }}>
+    <SiteConfigContext.Provider value={{ config, integrations, refreshConfig }}>
       {children}
     </SiteConfigContext.Provider>
   );

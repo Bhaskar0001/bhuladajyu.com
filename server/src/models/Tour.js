@@ -7,6 +7,7 @@ const stopSchema = new mongoose.Schema(
     name: { type: String, required: true, trim: true },
     dayLabel: { type: String, default: '' },
     notes: { type: String, default: '' },
+    image: { type: String, default: '' },
     pinVerified: { type: Boolean, default: false },
   },
   { _id: false }

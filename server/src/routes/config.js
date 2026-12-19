@@ -5,8 +5,10 @@ import { getEmailProviderStatus, getMediaStorageStatus } from '../utils/notify.j
 
 const router = express.Router();
 
-const DEFAULT_PUBLIC_CONFIG = {
-  brandName: 'HIDDEN KUMAON',
+export const DEFAULT_PUBLIC_CONFIG = {
+  brandName: 'BHULADAJYU',
+  tagline: 'Find Your Way to the Mountains.',
+  operatingBase: 'Operating from Deghat · Kumaon & Garhwal',
   whatsappNumber: '917906681573',
   businessEmail: '',
   socialLinks: {
@@ -22,7 +24,39 @@ const DEFAULT_PUBLIC_CONFIG = {
   },
   pricingStatement:
     'Every journey is different. Contact us to discuss your travel dates, group size, accommodation and preferred experiences. We will customise the experience and discuss pricing with you.',
-  heroVideoPath: '/videos/hero/kumaon-hero.mp4',
+  heroVideoPath: '/videos/real/real-shrine-stream-reel.mp4',
+  hero: {
+    eyebrow: 'Operating from Deghat · Kumaon & Garhwal',
+    headline: 'THE HIMALAYAS HAVE A HIDDEN SIDE.',
+    subheading: 'Come discover ours.',
+    supportingText:
+      'Somewhere beyond the crowded hill stations, discover villages, mountain roads, local food and traditions that still feel untouched by mass tourism.',
+    primaryCtaLabel: 'WhatsApp · Plan Trip',
+    secondaryCtaLabel: 'Explore Off-Beat Places',
+    slides: [],
+  },
+  about: {
+    eyebrow: 'About BHULADAJYU',
+    heading: 'Rooted in Kumaon. Built for Deeper Journeys.',
+    body: 'BHULADAJYU is a Kumaon-rooted travel and hospitality brand created for people who want to experience the mountains beyond ordinary tourism. Discover hidden villages, stay close to nature, walk forest trails, visit ancient temples and experience genuine local warmth.',
+    ownerImage: '/images/owner/founder-portrait.webp',
+  },
+  sections: {
+    showAbout: true,
+    showStays: true,
+    showCharDham: true,
+    showDestinations: true,
+    showVideos: true,
+    showCircuits: true,
+    showTreks: true,
+    showCulture: true,
+    showGallery: true,
+    showTestimonials: true,
+    showFaqs: true,
+  },
+  charDhamCards: [],
+  homeVideos: [],
+  faqs: [],
 };
 
 // Public safe config — never exposes notificationEmail, secrets or env keys

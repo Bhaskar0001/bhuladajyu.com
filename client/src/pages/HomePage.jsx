@@ -154,28 +154,39 @@ export default function HomePage() {
   const [sceneIdx, setSceneIdx] = useState(0);
   const [galleryIdx, setGalleryIdx] = useState(null);
 
-  useEffect(() => {
-    if (reduced) return undefined;
-    const timer = setInterval(() => {
-      setSceneIdx((i) => (i + 1) % VIDEO_SCENES.length);
-    }, 8000);
-    return () => clearInterval(timer);
-  }, [reduced, sceneIdx]);
+  const sec = config.sections || {};
+  const cmsVideos =
+    Array.isArray(config.homeVideos) && config.homeVideos.length > 0
+      ? config.homeVideos.map((v, i) => ({
+          id: v.id || `cms-vid-${i}`,
+          label: v.title || `Clip ${i + 1}`,
+          title: v.sub || v.title || `Mountain Clip ${i + 1}`,
+          src: v.src,
+          poster: v.poster || '/images/owner/almora-valley-town.webp',
+        }))
+      : VIDEO_SCENES;
 
-  const activeScene = VIDEO_SCENES[sceneIdx];
-
-  return (
-    <>
-      <SeoHead
-        title="BHULADAJYU — Find Your Way to the Mountains."
-        description="BHULADAJYU is a Kumaon-rooted travel and hospitality brand offering mountain stays, customised trips, trekking, temple circuits, local experiences, taxis and guides in Uttarakhand."
-        path="/"
-        image="/images/brand/bhuladajyu-logo.webp"
-      />
-
-      {/* 1. FULL-SCREEN ALTERNATING LIVE VIDEO HERO — CLEAN, LOW-TEXT, BREATHING */}
-      <AmbientVideo
-        sources={[
+  const cmsHeroSources =
+    Array.isArray(config.hero?.slides) && config.hero.slides.length > 0
+      ? config.hero.slides
+          .filter((s) => s.src)
+          .map((s) =>
+            s.type === 'video'
+              ? {
+                  kind: 'video',
+                  src: s.src,
+                  poster: s.poster || '',
+                  label: s.label || 'Mountain Reel',
+                  playFull: Boolean(s.playFull),
+                }
+              : {
+                  kind: 'image',
+                  poster: s.src,
+                  label: s.label || 'Mountain View',
+                  durationMs: Number(s.durationMs) || 7000,
+                }
+          )
+      : [
           {
             kind: 'image',
             poster: '/images/stays/kotesarai-balcony-river.webp',
@@ -214,7 +225,44 @@ export default function HomePage() {
             label: 'River Valley & Clouds',
             playFull: true,
           },
-        ]}
+        ];
+
+  const charDhamItems =
+    Array.isArray(config.charDhamCards) && config.charDhamCards.length > 0
+      ? config.charDhamCards.map((c, i) => ({
+          step: c.num || `0${i + 1}`,
+          name: c.title,
+          note: c.sub || c.desc || '',
+        }))
+      : [
+          { step: '01', name: 'Yamunotri', note: 'Barkot gateway' },
+          { step: '02', name: 'Gangotri', note: 'Uttarkashi route' },
+          { step: '03', name: 'Kedarnath', note: 'Sonprayag base' },
+          { step: '04', name: 'Badrinath', note: 'Chamoli shrine' },
+        ];
+
+  useEffect(() => {
+    if (reduced) return undefined;
+    const timer = setInterval(() => {
+      setSceneIdx((i) => (i + 1) % cmsVideos.length);
+    }, 8000);
+    return () => clearInterval(timer);
+  }, [reduced, sceneIdx, cmsVideos.length]);
+
+  const activeScene = cmsVideos[sceneIdx % cmsVideos.length] || VIDEO_SCENES[0];
+
+  return (
+    <>
+      <SeoHead
+        title="BHULADAJYU — Find Your Way to the Mountains."
+        description="BHULADAJYU is a Kumaon-rooted travel and hospitality brand offering mountain stays, customised trips, trekking, temple circuits, local experiences, taxis and guides in Uttarakhand."
+        path="/"
+        image="/images/brand/bhuladajyu-logo.webp"
+      />
+
+      {/* 1. FULL-SCREEN ALTERNATING LIVE VIDEO HERO — CLEAN, LOW-TEXT, BREATHING */}
+      <AmbientVideo
+        sources={cmsHeroSources}
         alt="Real sunrise, mountain roads, river valleys and monsoon clouds across BHULADAJYU"
         priority
         showControls
@@ -230,7 +278,7 @@ export default function HomePage() {
           >
             <span className="hk-eyebrow-light">
               <span className="h-2 w-2 rounded-full bg-gold-light" />
-              {t.regionLabel}
+              {lang === 'hi' ? t.regionLabel : config.hero?.eyebrow || t.regionLabel}
             </span>
           </motion.div>
 
@@ -242,7 +290,7 @@ export default function HomePage() {
               lang === 'hi' ? 'font-devanagari leading-[1.15]' : ''
             }`}
           >
-            {t.heroHeadline}
+            {lang === 'hi' ? t.heroHeadline : config.hero?.headline || t.heroHeadline}
           </motion.h1>
 
           <motion.p
@@ -251,7 +299,7 @@ export default function HomePage() {
             transition={{ duration: 0.7, delay: 0.22 }}
             className="mt-3 font-serif text-2xl italic text-gold-light [text-shadow:0_2px_18px_rgba(12,30,43,0.92)] sm:text-4xl"
           >
-            {t.heroSubheading}
+            {lang === 'hi' ? t.heroSubheading : config.hero?.subheading || t.heroSubheading}
           </motion.p>
 
           <motion.div
@@ -267,10 +315,10 @@ export default function HomePage() {
               className="hk-btn-gold"
             >
               <MessageCircle className="h-4 w-4" />
-              WhatsApp · Plan Trip
+              {config.hero?.primaryCtaLabel || 'WhatsApp · Plan Trip'}
             </a>
             <Link to="/destinations" className="hk-btn-outline-light">
-              Explore Off-Beat Places
+              {config.hero?.secondaryCtaLabel || 'Explore Off-Beat Places'}
               <ArrowRight className="h-4 w-4" />
             </Link>
           </motion.div>
@@ -405,6 +453,7 @@ export default function HomePage() {
       <MountainLayerParallax />
 
       {/* 4. INTERACTIVE LIVE VIDEO STAGE — "WATCH KUMAON MOVE" */}
+      {sec.showVideos !== false && (
       <section className="pahadi-forest-bg py-16 text-cream sm:py-24">
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
           <div className="flex flex-col items-center justify-between gap-5 text-center sm:flex-row sm:text-left">
@@ -416,7 +465,7 @@ export default function HomePage() {
             </div>
 
             <div className="flex flex-wrap justify-center gap-2 lg:justify-end">
-              {VIDEO_SCENES.map((sc, i) => (
+              {cmsVideos.map((sc, i) => (
                 <button
                   key={sc.id}
                   type="button"
@@ -472,11 +521,13 @@ export default function HomePage() {
           </AnimatePresence>
         </div>
       </section>
+      )}
 
       <MountainLayerParallax darkToCream />
       <AipanStrip variant="pine" />
 
       {/* 5. TWO ICONIC TREKS — CLEAN VISUAL SPOTLIGHT */}
+      {sec.showTreks !== false && (
       <section className="pahadi-bg py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
@@ -549,11 +600,13 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+      )}
 
       {/* 6. ALL STAYS SHOWCASE SLIDER (Live from /api/stays & Admin Panel!) */}
-      <StaysShowcaseSlider />
+      {sec.showStays !== false && <StaysShowcaseSlider />}
 
       {/* 7. PAHADI RASOI — MOUTHWATERING VISUAL + FLOATING DISH PILLS */}
+      {sec.showCulture !== false && (
       <section className="pahadi-bg py-16 sm:py-24">
         <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-5 sm:px-8 lg:grid-cols-12">
           <div className="lg:col-span-6">
@@ -597,8 +650,10 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+      )}
 
       {/* 8. VERTICAL VIDEO REELS + REAL CAMERA STRIP */}
+      {sec.showGallery !== false && (
       <section className="bg-cream-dark/55 py-16 sm:py-20">
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
           <div className="flex flex-col items-center justify-between gap-4 text-center sm:flex-row sm:text-left">
@@ -701,14 +756,16 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+      )}
 
       {/* 9. ILLUSTRATED SCHEMATIC ROUTE MAP (Screenshot 4 Style!) */}
       <KumaonSchematicMap />
 
       {/* 9B. STORIES FROM THE TRAIL — TESTIMONIALS & VIDEO SLIDER (Screenshot 1 Style!) */}
-      <TrailStoriesSlider />
+      {sec.showTestimonials !== false && <TrailStoriesSlider />}
 
       {/* 9C. CHAR DHAM YATRA & WAYS TO TRAVEL (CLEAN & SHORTED) */}
+      {sec.showCharDham !== false && (
       <section className="border-t border-forest/10 bg-cream-soft py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
@@ -723,12 +780,7 @@ export default function HomePage() {
               </p>
 
               <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
-                {[
-                  { step: '01', name: 'Yamunotri', note: 'Barkot gateway' },
-                  { step: '02', name: 'Gangotri', note: 'Uttarkashi route' },
-                  { step: '03', name: 'Kedarnath', note: 'Sonprayag base' },
-                  { step: '04', name: 'Badrinath', note: 'Chamoli shrine' },
-                ].map((dham) => (
+                {charDhamItems.map((dham) => (
                   <div
                     key={dham.name}
                     className="rounded-xl border border-cream/15 bg-forest-deep/65 p-3.5 text-center"
@@ -804,8 +856,10 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+      )}
 
       {/* 10. ABOUT BHULADAJYU — BRAND STORY, LOGO & OFFERINGS */}
+      {sec.showAbout !== false && (
       <section className="pahadi-bg border-t border-forest/10 py-16 sm:py-24">
         <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-5 sm:px-8 lg:grid-cols-12">
           <motion.div
@@ -825,7 +879,7 @@ export default function HomePage() {
             </div>
             <div className="overflow-hidden rounded-pahadi-lg border-4 border-cream-soft bg-forest-deep shadow-editorial">
               <img
-                src="/images/owner/founder-portrait.webp"
+                src={config.about?.ownerImage || '/images/owner/founder-portrait.webp'}
                 alt="BHULADAJYU host in the Kumaon hills"
                 loading="lazy"
                 className="aspect-[16/10] w-full object-cover object-top"
@@ -840,12 +894,13 @@ export default function HomePage() {
             transition={{ duration: 0.6 }}
             className="lg:col-span-7"
           >
-            <span className="hk-eyebrow">About BHULADAJYU</span>
+            <span className="hk-eyebrow">{config.about?.eyebrow || 'About BHULADAJYU'}</span>
             <h2 className="mt-3 font-serif text-4xl font-bold leading-[1.08] text-forest sm:text-5xl">
-              Find Your Way to the Mountains.
+              {config.about?.heading || 'Find Your Way to the Mountains.'}
             </h2>
             <p className="mt-4 max-w-xl text-sm leading-relaxed text-charcoal/80 sm:text-base">
-              Some journeys take you to places. Some bring you closer to them. BHULADAJYU is a travel & hospitality brand rooted in Kumaon, Uttarakhand — built for travellers who want hidden villages, mountain roads, ancient temples, local food and genuine Kumaoni warmth.
+              {config.about?.body ||
+                'Some journeys take you to places. Some bring you closer to them. BHULADAJYU is a travel & hospitality brand rooted in Kumaon, Uttarakhand — built for travellers who want hidden villages, mountain roads, ancient temples, local food and genuine Kumaoni warmth.'}
             </p>
 
             <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -885,6 +940,7 @@ export default function HomePage() {
           </motion.div>
         </div>
       </section>
+      )}
 
       {/* 11. ABOVE-FOOTER MOUNTAIN EXPERIENCE BANNER (Screenshot 2 Style!) */}
       <section className="relative flex min-h-[58vh] items-center justify-center overflow-hidden bg-[#0C1C28] text-center text-cream sm:min-h-[66vh]">
