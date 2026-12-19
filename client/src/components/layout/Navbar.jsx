@@ -83,7 +83,7 @@ export default function Navbar() {
             : 'border-b border-forest/10 bg-cream/95 py-3.5 shadow-sm backdrop-blur-md'
         }`}
       >
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 sm:px-8">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3.5 sm:px-8">
           <BrandLogo light={transparent} showSub={!scrolled || transparent} />
 
           {/* Desktop Navigation — clean, airy with animated gold underline */}
@@ -109,13 +109,13 @@ export default function Navbar() {
             ))}
           </nav>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
             <button
               type="button"
               onClick={toggleLang}
               data-no-translate="true"
               aria-label="Toggle English or Hindi language"
-              className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] transition-colors ${
+              className={`inline-flex shrink-0 items-center gap-1 rounded-full border px-2 py-1.5 text-[10px] font-bold uppercase tracking-[0.08em] transition-colors sm:gap-1.5 sm:px-3 sm:tracking-[0.14em] ${
                 transparent
                   ? 'border-cream/35 bg-forest-deep/25 text-cream backdrop-blur-sm hover:bg-cream/15'
                   : 'border-forest/20 bg-cream-soft text-forest hover:bg-forest/5'

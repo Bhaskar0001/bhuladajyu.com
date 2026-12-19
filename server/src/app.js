@@ -28,34 +28,45 @@ app.use(
   })
 );
 
-const allowedOrigins = (process.env.CORS_ORIGINS || 'http://localhost:5173')
+const DEFAULT_ALLOWED_ORIGINS = [
+  'http://localhost:5173',
+  'http://localhost:4173',
+  'https://bhuladajyu-com.vercel.app',
+  'https://bhuladajyu.com',
+  'https://www.bhuladajyu.com',
+];
+
+const envOrigins = (process.env.CORS_ORIGINS || '')
   .split(',')
   .map((o) => o.trim().replace(/\/$/, ''))
   .filter(Boolean);
 
+const allowedOrigins = Array.from(new Set([...DEFAULT_ALLOWED_ORIGINS, ...envOrigins]));
+
 const allowVercelPreviews =
-  String(process.env.ALLOW_VERCEL_PREVIEWS || 'false').toLowerCase() === 'true';
+  String(process.env.ALLOW_VERCEL_PREVIEWS || 'true').toLowerCase() !== 'false';
 const VERCEL_ORIGIN_RE = /^https:\/\/[a-z0-9-]+(\.[a-z0-9-]+)*\.vercel\.app$/i;
 
-app.use(
-  cors({
-    origin(origin, callback) {
-      // Allow server-to-server / curl / Render health checks with no Origin header
-      if (!origin) return callback(null, true);
-      const clean = origin.replace(/\/$/, '');
-      if (
-        allowedOrigins.includes(clean) ||
-        (allowVercelPreviews && VERCEL_ORIGIN_RE.test(clean))
-      ) {
-        return callback(null, true);
-      }
-      return callback(new Error(`CORS blocked for origin: ${origin}`));
-    },
-    credentials: true,
-    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-    allowedHeaders: ['Content-Type', 'Authorization'],
-  })
-);
+const corsOptions = {
+  origin(origin, callback) {
+    // Allow server-to-server / curl / Render health checks with no Origin header
+    if (!origin) return callback(null, true);
+    const clean = origin.replace(/\/$/, '');
+    if (
+      allowedOrigins.includes(clean) ||
+      (allowVercelPreviews && VERCEL_ORIGIN_RE.test(clean))
+    ) {
+      return callback(null, true);
+    }
+    return callback(new Error(`CORS blocked for origin: ${origin}`));
+  },
+  credentials: true,
+  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization'],
+};
+
+app.use(cors(corsOptions));
+app.options('*', cors(corsOptions));
 
 app.use(express.json({ limit: '512kb' }));
 app.use(express.urlencoded({ extended: false, limit: '512kb' }));
