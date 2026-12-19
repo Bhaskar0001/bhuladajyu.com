@@ -1,0 +1,31 @@
+# Environment variables & secrets (NEVER commit!)
+.env
+.env.*
+!.env.example
+server/.env
+client/.env
+*.pem
+*.key
+*credentials*.json
+*secrets*
+
+# Dependencies
+node_modules/
+client/node_modules/
+server/node_modules/
+
+# Production builds
+dist/
+client/dist/
+build/
+
+# Large raw local WhatsApp backup folders (already optimised into client/public/)
+stays and home asstet/
+stays and other shit/
+
+# Logs, caches & OS files
+*.log
+npm-debug.log*
+.vite/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,14 @@
+{
+  "name": "hidden-kumaon-platform",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Hidden Kumaon — Regional Himalayan Tourism Website (React + Vite + Express + MongoDB)",
+  "scripts": {
+    "install:all": "npm --prefix server install && npm --prefix client install",
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "build:client": "npm --prefix client run build",
+    "seed": "npm --prefix server run seed",
+    "check:server": "npm --prefix server run check"
+  }
+}
