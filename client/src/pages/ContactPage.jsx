@@ -56,7 +56,12 @@ export default function ContactPage() {
               <ShieldCheck className="h-5 w-5 text-gold-light" />
               <h3 className="mt-3 font-serif text-2xl">Connect With Us</h3>
               <p className="mt-2 text-xs leading-relaxed text-cream/78">
-                WhatsApp is live at <strong>+91 7906681573</strong>. Instagram, Facebook and YouTube links can be connected anytime from the Owner Console.
+                WhatsApp: <strong>+91 7906681573</strong>
+                <br />
+                Email:{' '}
+                <a href="mailto:bhuladajyu@gmail.com" className="underline underline-offset-2 hover:text-gold-light">
+                  bhuladajyu@gmail.com
+                </a>
               </p>
               <SocialLinks light className="mt-4" />
             </div>

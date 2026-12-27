@@ -10,10 +10,10 @@ export const DEFAULT_PUBLIC_CONFIG = {
   tagline: 'Find Your Way to the Mountains.',
   operatingBase: 'Operating from Deghat · Kumaon & Garhwal',
   whatsappNumber: '917906681573',
-  businessEmail: '',
+  businessEmail: 'bhuladajyu@gmail.com',
   socialLinks: {
-    instagram: '',
-    facebook: '',
+    instagram: 'https://www.instagram.com/bhuladajyu/',
+    facebook: 'https://www.facebook.com/share/1LgEZQJ6Mu/',
     youtube: '',
   },
   compliance: {

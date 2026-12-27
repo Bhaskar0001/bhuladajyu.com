@@ -1,7 +1,7 @@
 /**
  * Public frontend configuration defaults.
- * Business WhatsApp number provided directly by owner: +91 7906681573.
- * Missing email/social/compliance values stay blank and hidden publicly until owner adds them.
+ * Business WhatsApp, email, Instagram & Facebook provided directly by owner.
+ * Missing fields (e.g. YouTube, compliance) remain blank until owner adds them in /admin.
  */
 
 export const DEFAULT_SITE_CONFIG = {
@@ -10,10 +10,10 @@ export const DEFAULT_SITE_CONFIG = {
   operatingBase: 'Operating from Deghat · Kumaon & Garhwal',
   whatsappNumber: (import.meta.env.VITE_WHATSAPP_NUMBER || '917906681573').replace(/\D/g, ''),
   whatsappDisplay: '+91 7906681573',
-  businessEmail: '',
+  businessEmail: 'bhuladajyu@gmail.com',
   socialLinks: {
-    instagram: '',
-    facebook: '',
+    instagram: 'https://www.instagram.com/bhuladajyu/',
+    facebook: 'https://www.facebook.com/share/1LgEZQJ6Mu/',
     youtube: '',
   },
   compliance: {

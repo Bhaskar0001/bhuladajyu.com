@@ -10,10 +10,16 @@ const SiteConfigContext = createContext({
 
 function mergeConfig(incoming) {
   if (!incoming) return DEFAULT_SITE_CONFIG;
+  const inSocial = incoming.socialLinks || {};
   return {
     ...DEFAULT_SITE_CONFIG,
     ...incoming,
-    socialLinks: { ...DEFAULT_SITE_CONFIG.socialLinks, ...(incoming.socialLinks || {}) },
+    businessEmail: incoming.businessEmail || DEFAULT_SITE_CONFIG.businessEmail,
+    socialLinks: {
+      instagram: inSocial.instagram || DEFAULT_SITE_CONFIG.socialLinks.instagram,
+      facebook: inSocial.facebook || DEFAULT_SITE_CONFIG.socialLinks.facebook,
+      youtube: inSocial.youtube || DEFAULT_SITE_CONFIG.socialLinks.youtube,
+    },
     compliance: { ...DEFAULT_SITE_CONFIG.compliance, ...(incoming.compliance || {}) },
     hero: {
       ...DEFAULT_SITE_CONFIG.hero,

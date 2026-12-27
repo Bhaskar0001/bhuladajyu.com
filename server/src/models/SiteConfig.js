@@ -50,11 +50,11 @@ const siteConfigSchema = new mongoose.Schema(
     tagline: { type: String, default: 'Find Your Way to the Mountains.' },
     operatingBase: { type: String, default: 'Operating from Deghat · Kumaon & Garhwal' },
     whatsappNumber: { type: String, default: '917906681573' },
-    businessEmail: { type: String, default: '' },
-    notificationEmail: { type: String, default: '' },
+    businessEmail: { type: String, default: 'bhuladajyu@gmail.com' },
+    notificationEmail: { type: String, default: 'bhuladajyu@gmail.com' },
     socialLinks: {
-      instagram: { type: String, default: '' },
-      facebook: { type: String, default: '' },
+      instagram: { type: String, default: 'https://www.instagram.com/bhuladajyu/' },
+      facebook: { type: String, default: 'https://www.facebook.com/share/1LgEZQJ6Mu/' },
       youtube: { type: String, default: '' },
     },
     compliance: {
