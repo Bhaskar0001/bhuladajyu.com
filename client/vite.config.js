@@ -19,7 +19,7 @@ export default defineConfig({
           vendor: ['react', 'react-dom', 'react-router-dom'],
           motion: ['motion'],
           gsap: ['gsap', '@gsap/react', 'lenis'],
-          map: ['leaflet'],
+          icons: ['lucide-react'],
         },
       },
     },

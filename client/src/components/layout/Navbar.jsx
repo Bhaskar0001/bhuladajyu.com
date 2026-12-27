@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
-import { Menu, X, Globe, ArrowUpRight } from 'lucide-react';
+import { Menu, X, Globe, ArrowUpRight, Mail } from 'lucide-react';
 import BrandLogo from '../common/BrandLogo.jsx';
 import SocialLinks from '../common/SocialLinks.jsx';
 import { useScrollHeader } from '../../hooks/useScrollHeader.js';
 import { useLanguage } from '../../context/LanguageContext.jsx';
 import { useEnquiry } from '../../context/EnquiryContext.jsx';
+import { useSiteConfig } from '../../context/SiteConfigContext.jsx';
 
 export default function Navbar() {
   const { pathname } = useLocation();
@@ -26,7 +27,12 @@ export default function Navbar() {
   const scrolled = useScrollHeader(56);
   const { lang, toggleLang, t } = useLanguage();
   const { openEnquiry } = useEnquiry();
+  const { config } = useSiteConfig();
   const [menuOpen, setMenuOpen] = useState(false);
+
+  const email = config.businessEmail || 'bhuladajyu@gmail.com';
+  const instagram = config.socialLinks?.instagram || 'https://www.instagram.com/bhuladajyu/';
+  const facebook = config.socialLinks?.facebook || 'https://www.facebook.com/share/1LgEZQJ6Mu/';
 
   const transparent = isHeroPage && !scrolled && !menuOpen;
 
@@ -79,11 +85,59 @@ export default function Navbar() {
       <header
         className={`fixed inset-x-0 top-0 z-50 border-b bg-[#FEF8ED] transition-all duration-300 ${
           scrolled
-            ? 'border-gold/40 py-1.5 shadow-md'
-            : 'border-gold/25 py-2 shadow-sm'
+            ? 'border-gold/40 shadow-md'
+            : 'border-gold/25 shadow-sm'
         }`}
       >
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3.5 sm:px-8">
+        {/* Slim top utility bar with Email, Instagram, Facebook & Quick Connect popup trigger */}
+        {!scrolled && (
+          <div className="border-b border-gold/20 bg-forest-deep text-[10px] text-cream/90">
+            <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3.5 py-1.5 sm:px-8">
+              <div className="flex min-w-0 items-center gap-3">
+                <a
+                  href={`mailto:${email}`}
+                  className="inline-flex min-w-0 items-center gap-1 truncate font-medium hover:text-gold-light"
+                >
+                  <Mail className="h-3 w-3 shrink-0 text-gold-light" />
+                  <span className="truncate">{email}</span>
+                </a>
+                <span className="hidden text-cream/35 sm:inline">|</span>
+                <span className="hidden font-semibold tracking-wider text-gold-light sm:inline">
+                  +91 7906681573
+                </span>
+              </div>
+              <div className="flex shrink-0 items-center gap-3">
+                <a
+                  href={instagram}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="Instagram"
+                  className="font-semibold uppercase tracking-[0.12em] hover:text-gold-light"
+                >
+                  IG
+                </a>
+                <a
+                  href={facebook}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="Facebook"
+                  className="font-semibold uppercase tracking-[0.12em] hover:text-gold-light"
+                >
+                  FB
+                </a>
+                <button
+                  type="button"
+                  onClick={() => window.dispatchEvent(new Event('bhuladajyu:open-connect'))}
+                  className="hidden rounded-full border border-gold-light/40 bg-gold/15 px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-[0.12em] text-gold-light transition hover:bg-gold hover:text-forest-deep sm:inline-flex"
+                >
+                  Connect
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+
+        <div className={`mx-auto flex max-w-7xl items-center justify-between gap-2 px-3.5 sm:px-8 ${scrolled ? 'py-1.5' : 'py-2'}`}>
           <BrandLogo />
 
           {/* Desktop Navigation — clean, airy with animated buransh underline */}

@@ -67,11 +67,23 @@ export default function Footer() {
                 Business WhatsApp: <strong className="text-cream">+91 7906681573</strong>
               </p>
               {config.businessEmail && (
-                <p className="mt-1 inline-flex items-center gap-1.5 text-xs text-cream/70">
+                <a
+                  href={`mailto:${config.businessEmail}`}
+                  className="mt-1 inline-flex items-center gap-1.5 text-xs text-cream/80 hover:text-gold-light hover:underline"
+                >
                   <Mail className="h-3.5 w-3.5" /> {config.businessEmail}
-                </p>
+                </a>
               )}
-              <SocialLinks light className="mt-5" />
+              <div className="mt-5 flex flex-wrap items-center gap-3">
+                <SocialLinks light />
+                <button
+                  type="button"
+                  onClick={() => window.dispatchEvent(new Event('bhuladajyu:open-connect'))}
+                  className="rounded-full border border-gold-light/40 bg-gold/15 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-gold-light transition hover:bg-gold hover:text-forest-deep"
+                >
+                  Connect Card
+                </button>
+              </div>
             </div>
 
             <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-8">

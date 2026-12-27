@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { MessageCircle } from 'lucide-react';
+import { MessageCircle, Mail } from 'lucide-react';
 import { useSiteConfig } from '../../context/SiteConfigContext.jsx';
 import { buildWhatsAppUrl, WHATSAPP_PRESETS } from '../../config/siteConfig.js';
 
@@ -36,10 +36,11 @@ function YouTubeIcon({ className = 'h-4 w-4' }) {
  * - Instagram, Facebook & YouTube open their live URLs once added in Owner Console (/admin).
  *   Until then, they remain cleanly visible and show a gentle inline "coming soon" note on click.
  */
-export default function SocialLinks({ light = true, className = '', showLabel = false }) {
+export default function SocialLinks({ light = true, className = '', showLabel = false, includeEmail = true }) {
   const { config } = useSiteConfig();
   const [notice, setNotice] = useState('');
 
+  const email = config.businessEmail || 'bhuladajyu@gmail.com';
   const items = [
     {
       id: 'whatsapp',
@@ -48,6 +49,17 @@ export default function SocialLinks({ light = true, className = '', showLabel = 
       icon: MessageCircle,
       live: true,
     },
+    ...(includeEmail && email
+      ? [
+          {
+            id: 'email',
+            label: 'Email',
+            url: `mailto:${email}`,
+            icon: Mail,
+            live: true,
+          },
+        ]
+      : []),
     {
       id: 'instagram',
       label: 'Instagram',
@@ -62,13 +74,17 @@ export default function SocialLinks({ light = true, className = '', showLabel = 
       icon: FacebookIcon,
       live: /^https?:\/\//i.test(config.socialLinks?.facebook || ''),
     },
-    {
-      id: 'youtube',
-      label: 'YouTube',
-      url: config.socialLinks?.youtube || '',
-      icon: YouTubeIcon,
-      live: /^https?:\/\//i.test(config.socialLinks?.youtube || ''),
-    },
+    ...((config.socialLinks?.youtube || '')
+      ? [
+          {
+            id: 'youtube',
+            label: 'YouTube',
+            url: config.socialLinks.youtube,
+            icon: YouTubeIcon,
+            live: /^https?:\/\//i.test(config.socialLinks.youtube),
+          },
+        ]
+      : []),
   ];
 
   const handlePending = (label) => {

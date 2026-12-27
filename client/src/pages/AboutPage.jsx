@@ -6,12 +6,14 @@ import {
   Flame,
   Home,
   Leaf,
+  Mail,
   MapPin,
   MessageCircle,
   Mountain,
   ShieldCheck,
 } from 'lucide-react';
 import SeoHead from '../components/common/SeoHead.jsx';
+import SocialLinks from '../components/common/SocialLinks.jsx';
 import Breadcrumbs from '../components/common/Breadcrumbs.jsx';
 import CinematicReveal from '../components/animations/CinematicReveal.jsx';
 import { buildWhatsAppUrl, WHATSAPP_PRESETS } from '../config/siteConfig.js';
@@ -204,7 +206,26 @@ export default function AboutPage() {
                 <div>
                   <p className="text-xs font-bold uppercase tracking-[0.14em] text-forest">Direct Contact</p>
                   <p className="mt-0.5 text-sm font-semibold text-charcoal">+91 7906681573</p>
+                  <a
+                    href={`mailto:${config.businessEmail || 'bhuladajyu@gmail.com'}`}
+                    className="mt-1 inline-flex items-center gap-1.5 text-xs font-medium text-forest hover:text-geru hover:underline"
+                  >
+                    <Mail className="h-3.5 w-3.5" />
+                    {config.businessEmail || 'bhuladajyu@gmail.com'}
+                  </a>
                 </div>
+              </div>
+            </div>
+
+            <div className="rounded-xl border border-forest/12 bg-cream p-4">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-forest">
+                    Follow & Connect With Us
+                  </p>
+                  <p className="mt-0.5 text-xs text-charcoal/70">@bhuladajyu on Instagram & Facebook</p>
+                </div>
+                <SocialLinks light={false} showLabel />
               </div>
             </div>
 
